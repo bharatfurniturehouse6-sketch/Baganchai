@@ -1,0 +1,32 @@
+{
+  "summary": "Iteration 2 (redesign) e2e testing PASSED. Backend: 26/26 pytest cases green (product list count updated to == 18, variants+faqs asserted on every product, /api/products/assam-ctc-tea now asserts 4 variants 150g/250g/500g/1kg + >=4 FAQs). All regression endpoints (auth, orders, coupons, inquiries, newsletter, admin stats, chat, blogs) unchanged. Frontend: full e2e flow verified — Home cream/forest/gold theme with 'Pure Assam / Pure Taste / Pure Trust' hero + brand image + Shop Now, Shop shows 18 product cards, 19 category pills (All Teas + 18 categories), Green Tea filter narrows to 1 card, Product /product/assam-ctc-tea shows brand kraft-pouch + lifestyle images, 4 variant chips with prices ₹129/₹219/₹429/₹799, clicking 250g updates displayed price to ₹219, all 6 tabs render (Description/Benefits/Ingredients/Brewing/Reviews(3)/FAQ) and FAQ tab shows collapsible Q&A. Add-to-cart with 500g variant → cart page correctly labels line as 'Assam CTC Tea (500g) × 1' at ₹429. Checkout: WELCOME10 coupon rejected server-side because subtotal ₹429 < min ₹499 (correct behaviour). Order placed with COD (total ₹529 with shipping+tax) → redirected to /track-order?id=BC7DC53E32 with CONFIRMED/PACKED/SHIPPED/DELIVERED tracker. Ask Bagan chat opens and streams a Claude response. Admin login → /admin/dashboard shows Revenue ₹1,821, Orders 4, Customers 9, Products 18 (matches seed count). Secondary pages /wishlist /blog /our-story /brewing-guide /faq /contact all return 200 with cream body bg rgb(251,247,238) — no dark navy anywhere.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Ask Bagan AI chat", "issue": "Claude assistant hallucinates the discontinued demo product 'Royal Gold Tea' inside its personal recommendation reply. Its system prompt/product context appears to still reference old catalogue instead of the 18 new products.", "affected_selectors": ["Ask Bagan chat panel"]}
+    ],
+    "design_issues": [
+      {"screen": "Global footer", "issues": ["Footer 'SHOP' column still lists a link labelled 'Corporate Pack' (points at /corporate-orders). Since 'Corporate Pack' was one of the removed demo product names, this label is confusing — rename to 'Corporate Orders' or 'Bulk & Corporate' to avoid appearing as if a demo product still exists."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Update the Ask Bagan chat system prompt (backend /api/chat) to include only the current 18 products so it stops recommending the removed 'Royal Gold Tea'.",
+    "Rename footer link 'Corporate Pack' → 'Corporate Orders' in /app/frontend/src/components/Footer.jsx to remove the last visible demo-product label."
+  ],
+  "critical_code_review_comments": [
+    "server.py has grown further (~784 lines) with all 18 seed products inline — recommend extracting SEED_PRODUCTS to /app/backend/seed/products.py to keep server.py under 700 lines.",
+    "Ask Bagan chat prompt is not driven from the DB — it's a static string that still knows about legacy SKUs. Feed it the current products list at request time to keep it accurate.",
+    "Coupon min-order failure (e.g. WELCOME10 on ₹429) returns a plain 400 to the frontend but the checkout UI silently ignored it in the test — consider surfacing an inline coupon error toast so customers understand why the discount didn't apply.",
+    "Variant selector on Product page uses generic buttons; consider giving each a data-testid like variant-chip-150g for deterministic tests."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (26/26)", "frontend": "100% of listed flows"},
+  "test_credentials": "Admin admin@baganchai.com / admin@bagan2026 works. UI signup uses TEST_ui_<uuid>@example.com.",
+  "seed_data_creation": "None manual. Server reseeded 18 products, 3 blogs, 3 coupons and admin on startup — all verified via /api and admin dashboard (Products=18).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend tests at /app/backend/tests/backend_test.py — asserts EXACT 18-product count and variants[weights]==['150g','250g','500g','1kg'] for assam-ctc-tea. Frontend variant chips use text like '150g · ₹129'; filter by inner_text 'contains' rather than exact. WELCOME10 needs subtotal >= ₹499 (min_order) — use 250g × 3 or 500g × 2 to actually see the discount. Cart is keyed by product_id + weight so re-adding same product with different variant creates separate line item.",
+  "rca of the issue": "N/A — no functional bugs found this iteration. Only a) chat-prompt content drift after product catalogue swap, and b) a lingering 'Corporate Pack' label in the footer nav. Both are copy/config fixes."
+}

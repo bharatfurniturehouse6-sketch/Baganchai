@@ -16,22 +16,24 @@ export default function InquiryForm({ type, title, subtitle, cta = "Send Inquiry
     finally { setBusy(false); }
   };
 
+  const cls = "bg-cream border border-line focus:border-[color:var(--gold)] rounded-xl px-4 py-3 text-sm outline-none text-forest placeholder:text-[color:var(--muted)]";
+
   return (
-    <form onSubmit={submit} className="glass rounded-3xl p-8 max-w-2xl mx-auto space-y-4" data-testid={`inquiry-${type}`}>
+    <form onSubmit={submit} className="bg-beige/60 border border-line rounded-3xl p-8 max-w-2xl mx-auto space-y-4" data-testid={`inquiry-${type}`}>
       <div className="mb-2">
-        <div className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] mb-2">{title}</div>
-        <h2 className="font-serif text-3xl">{subtitle}</h2>
+        <div className="text-xs uppercase tracking-[0.25em] text-[color:var(--gold)] mb-2">{title}</div>
+        <h2 className="font-serif text-3xl text-forest">{subtitle}</h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-white/5 border border-white/10 focus:border-[#D4AF37]/60 rounded-xl px-4 py-3 text-sm outline-none" />
-        <input required type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="bg-white/5 border border-white/10 focus:border-[#D4AF37]/60 rounded-xl px-4 py-3 text-sm outline-none" />
-        <input required placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="bg-white/5 border border-white/10 focus:border-[#D4AF37]/60 rounded-xl px-4 py-3 text-sm outline-none" />
-        {extra.includes("company") && <input placeholder="Company / Brand" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none" />}
-        {extra.includes("city") && <input placeholder="City" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none" />}
-        {extra.includes("quantity") && <input placeholder="Estimated quantity" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none" />}
+        <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={cls} />
+        <input required type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={cls} />
+        <input required placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={cls} />
+        {extra.includes("company") && <input placeholder="Company / Brand" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className={cls} />}
+        {extra.includes("city") && <input placeholder="City" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className={cls} />}
+        {extra.includes("quantity") && <input placeholder="Estimated quantity" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} className={cls} />}
       </div>
-      <textarea required placeholder="Tell us more…" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={4} className="w-full bg-white/5 border border-white/10 focus:border-[#D4AF37]/60 rounded-xl px-4 py-3 text-sm outline-none" />
-      <button disabled={busy} className="w-full bg-[#D4AF37] hover:bg-[#E5C158] text-black rounded-full py-3 font-medium disabled:opacity-60" data-testid={`inquiry-${type}-submit`}>{busy ? "Sending…" : cta}</button>
+      <textarea required placeholder="Tell us more…" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={4} className={`w-full ${cls}`} />
+      <button disabled={busy} className="w-full bg-forest hover:bg-[color:var(--forest-2)] text-cream rounded-full py-3 font-medium disabled:opacity-60 transition" data-testid={`inquiry-${type}-submit`}>{busy ? "Sending…" : cta}</button>
     </form>
   );
 }

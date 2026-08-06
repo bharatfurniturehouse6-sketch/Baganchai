@@ -3,8 +3,13 @@ import { useSearchParams } from "react-router-dom";
 import api from "../lib/api";
 import ProductCard from "../components/site/ProductCard";
 import { SlidersHorizontal } from "lucide-react";
+import Reveal from "../components/site/Reveal";
 
-const CATEGORIES = ["all", "CTC Tea", "Flavoured", "Green Tea", "Premium", "Blends", "Gift", "Corporate", "Bulk"];
+const CATEGORIES = [
+  "all", "Assam CTC Tea", "Assam Premium Leaf Tea", "Assam Orthodox Tea", "Masala Chai", "Cardamom Tea",
+  "Ginger Tea", "Elaichi Chai", "Green Tea", "Black Tea", "Darjeeling Tea", "English Breakfast Tea",
+  "Earl Grey Tea", "Lemon Tea", "Tulsi Tea", "Herbal Tea", "Kashmiri Kahwa", "Chamomile Tea", "Hibiscus Tea",
+];
 
 export default function Shop() {
   const [params, setParams] = useSearchParams();
@@ -29,39 +34,44 @@ export default function Shop() {
   const setCat = (c) => { const p = new URLSearchParams(params); if (c === "all") p.delete("category"); else p.set("category", c); setParams(p); };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center mb-12">
-        <div className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] mb-3">The Shop</div>
-        <h1 className="font-serif text-4xl md:text-6xl">All teas & blends</h1>
-        <p className="text-white/60 mt-3">Explore our full collection — from morning CTC to reserve rarities.</p>
-      </div>
-
-      <div className="flex flex-wrap gap-3 justify-between items-center mb-10">
-        <div className="flex flex-wrap gap-2" data-testid="filter-bar">
-          {CATEGORIES.map((c) => (
-            <button key={c} onClick={() => setCat(c)}
-              className={`px-4 py-2 text-xs uppercase tracking-widest rounded-full border transition ${category === c ? "bg-[#D4AF37] text-black border-[#D4AF37]" : "border-white/15 text-white/70 hover:border-white/40 hover:text-white"}`}
-              data-testid={`filter-${c}`}>{c}</button>
-          ))}
-        </div>
-        <div className="flex items-center gap-2 text-sm">
-          <SlidersHorizontal className="w-4 h-4 text-white/60" />
-          <select value={sort} onChange={(e) => setSort(e.target.value)} className="bg-transparent border border-white/15 rounded-full px-4 py-2 text-white outline-none" data-testid="sort-select">
-            <option className="bg-[#0A0F0C]" value="featured">Featured</option>
-            <option className="bg-[#0A0F0C]" value="price-asc">Price: Low to High</option>
-            <option className="bg-[#0A0F0C]" value="price-desc">Price: High to Low</option>
-            <option className="bg-[#0A0F0C]" value="rating">Top Rated</option>
-          </select>
+    <div>
+      {/* Shop hero */}
+      <div className="bg-beige/60 border-b border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+          <div className="text-xs uppercase tracking-[0.28em] text-[color:var(--gold)] mb-3">The Shop</div>
+          <h1 className="font-serif text-5xl md:text-6xl text-forest">All Teas & Blends</h1>
+          <p className="text-forest/60 mt-4 max-w-xl mx-auto">From single-estate Assam CTC to heirloom botanicals — explore our complete tea collection.</p>
         </div>
       </div>
 
-      {sorted.length === 0 ? (
-        <div className="text-center text-white/50 py-20" data-testid="shop-empty">No teas match your criteria.</div>
-      ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {sorted.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-wrap gap-3 justify-between items-center mb-10">
+          <div className="flex flex-wrap gap-2 max-w-4xl" data-testid="filter-bar">
+            {CATEGORIES.map((c) => (
+              <button key={c} onClick={() => setCat(c)}
+                className={`px-3.5 py-1.5 text-[11px] uppercase tracking-widest rounded-full border transition ${category === c ? "bg-forest text-cream border-forest" : "border-line text-forest hover:border-forest hover:bg-beige/50"}`}
+                data-testid={`filter-${c}`}>{c === "all" ? "All Teas" : c}</button>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 text-sm">
+            <SlidersHorizontal className="w-4 h-4 text-[color:var(--muted)]" />
+            <select value={sort} onChange={(e) => setSort(e.target.value)} className="bg-cream border border-line rounded-full px-4 py-2 text-forest outline-none" data-testid="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
         </div>
-      )}
+
+        {sorted.length === 0 ? (
+          <div className="text-center text-[color:var(--muted)] py-20" data-testid="shop-empty">No teas match your criteria.</div>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {sorted.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

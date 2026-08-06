@@ -56,16 +56,22 @@ class TestProducts:
         assert r.status_code == 200
         products = r.json()
         assert isinstance(products, list)
-        assert len(products) >= 12, f"expected >=12 seed products, got {len(products)}"
+        assert len(products) == 18, f"expected exactly 18 seed products, got {len(products)}"
+        for p in products:
+            assert isinstance(p.get("variants"), list) and len(p["variants"]) >= 1, f"missing variants on {p.get('slug')}"
+            assert isinstance(p.get("faqs"), list) and len(p["faqs"]) >= 1, f"missing faqs on {p.get('slug')}"
 
     def test_product_detail(self, s):
-        r = s.get(f"{API}/products/premium-assam-ctc-250g", timeout=15)
+        r = s.get(f"{API}/products/assam-ctc-tea", timeout=15)
         assert r.status_code == 200
         p = r.json()
-        assert p["slug"] == "premium-assam-ctc-250g"
+        assert p["slug"] == "assam-ctc-tea"
         assert "reviews" in p and isinstance(p["reviews"], list)
         assert "related" in p and isinstance(p["related"], list)
         assert len(p["reviews"]) >= 1
+        weights = [v["weight"] for v in p["variants"]]
+        assert weights == ["150g", "250g", "500g", "1kg"], f"unexpected variants: {weights}"
+        assert len(p["faqs"]) >= 4
 
     def test_search_filter(self, s):
         r = s.get(f"{API}/products?q=assam", timeout=15)

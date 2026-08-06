@@ -5,17 +5,26 @@ function Page({ eyebrow, title, subtitle, image, children }) {
   return (
     <div>
       {image && (
-        <div className="relative h-[45vh] min-h-[300px]">
+        <div className="relative h-[45vh] min-h-[300px] bg-beige">
           <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F0C] to-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--cream)] via-[color:var(--cream)]/40 to-transparent" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-end pb-10">
-            <div className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] mb-3">{eyebrow}</div>
-            <h1 className="font-serif text-4xl md:text-6xl">{title}</h1>
-            {subtitle && <p className="text-white/70 mt-3 max-w-2xl">{subtitle}</p>}
+            <div className="text-xs uppercase tracking-[0.28em] text-[color:var(--gold)] mb-3">{eyebrow}</div>
+            <h1 className="font-serif text-4xl md:text-6xl text-forest">{title}</h1>
+            {subtitle && <p className="text-forest/70 mt-3 max-w-2xl">{subtitle}</p>}
           </div>
         </div>
       )}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 prose prose-invert prose-p:text-white/75 prose-headings:font-serif prose-headings:text-white prose-a:text-[#D4AF37]">
+      {!image && (
+        <div className="bg-beige/60 border-b border-line">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+            <div className="text-xs uppercase tracking-[0.28em] text-[color:var(--gold)] mb-3">{eyebrow}</div>
+            <h1 className="font-serif text-4xl md:text-6xl text-forest">{title}</h1>
+            {subtitle && <p className="text-forest/70 mt-3 max-w-2xl mx-auto">{subtitle}</p>}
+          </div>
+        </div>
+      )}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 prose max-w-none prose-p:text-forest/80 prose-p:leading-relaxed prose-headings:font-serif prose-headings:text-forest prose-a:text-[color:var(--gold)] prose-strong:text-forest prose-li:text-forest/80">
         {children}
       </div>
     </div>
@@ -39,16 +48,16 @@ export const TeaGardens = () => <Page eyebrow="Terroir" title="Our Tea Gardens" 
   <p>The famous "flushes" each year — Spring's brightness and Autumn's depth — give us distinct expressions in a single garden. We pluck only during peak flush, and only when the leaf is at its finest.</p>
 </Page>;
 
-export const QualityPromise = () => <Page eyebrow="Quality" title="The Bagan Promise" image="https://images.unsplash.com/photo-1567922045116-2a00fae2ed03?auto=format&fit=crop&w=2000&q=80">
+export const QualityPromise = () => <Page eyebrow="Quality" title="The Bagan Promise">
   <p>Quality is not a slogan. It is a rigorous, documented process at Bagan Chai.</p>
   <ul><li>FSSAI Licence: 21426390001562</li><li>Independent lab testing for every batch</li><li>No additives, no flavour extenders, no fillers</li><li>Freshness-sealed packaging</li></ul>
 </Page>;
 
-export const Sustainability = () => <Page eyebrow="Sustainability" title="Tea, respectfully" image="https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&fit=crop&w=2000&q=80">
+export const Sustainability = () => <Page eyebrow="Sustainability" title="Tea, respectfully">
   <p>Sustainability isn't a marketing checkbox — it's a way of doing business. We partner with estates that prioritise organic cultivation, worker welfare, and biodiversity. Our packaging avoids single-use plastic where possible and we invest in reforestation for every tonne shipped.</p>
 </Page>;
 
-export const TeaBenefits = () => <Page eyebrow="Wellness" title="Tea Benefits" image="https://images.pexels.com/photos/15900978/pexels-photo-15900978.jpeg?auto=compress&cs=tinysrgb&h=900">
+export const TeaBenefits = () => <Page eyebrow="Wellness" title="Tea Benefits">
   <h3>Why tea, and why daily</h3>
   <ul>
     <li><strong>Antioxidants</strong> — Rich in polyphenols and catechins that support cellular health.</li>
@@ -60,28 +69,27 @@ export const TeaBenefits = () => <Page eyebrow="Wellness" title="Tea Benefits" i
 
 export const BrewingGuide = () => <Page eyebrow="Rituals" title="Brewing Guide" image="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=2000&q=80">
   <h3>Classic Assam CTC</h3>
-  <p>Water at 95°C. 1 tsp per cup. Steep 3-4 minutes. Add milk and sugar to taste.</p>
+  <p>Boil 1 cup water. Add 1 tsp Bagan Chai Assam CTC + ½ cup milk. Simmer 3-4 minutes. Strain into cups. Add sugar to taste.</p>
   <h3>Masala Chai</h3>
-  <p>Boil equal parts water and milk with 2 tsp of masala tea. Simmer 3 minutes. Strain into cups.</p>
+  <p>Boil equal parts water and milk with 2 tsp of Masala Chai. Simmer 3 minutes. Strain into cups.</p>
   <h3>Green Tea</h3>
   <p>Water at 80°C. 1 tsp per cup. Steep 2-3 minutes. Never boil, never add milk.</p>
-  <h3>Royal Gold Reserve</h3>
-  <p>1 tsp per cup at 95°C. Steep 3 minutes. Best without milk to appreciate the honeyed character.</p>
+  <h3>Kashmiri Kahwa</h3>
+  <p>Simmer green tea, saffron, cardamom, cinnamon and almond slivers for 5 minutes. Sweeten with honey.</p>
+  <h3>Earl Grey</h3>
+  <p>1 tsp per cup at 95°C. Steep 3-4 minutes. Milk optional. Best with a slice of lemon.</p>
 </Page>;
 
 export const Recipes = () => <Page eyebrow="Recipes" title="Signature Tea Recipes" image="https://images.unsplash.com/photo-1498604636225-6b87a314baa0?auto=format&fit=crop&w=2000&q=80">
-  <h3>Kashmiri Kahwa (Bagan style)</h3>
-  <p>Green tea, cardamom, saffron, cinnamon, sliced almonds. Simmer 5 minutes. Sweeten with honey.</p>
-  <h3>Iced Peach Assam</h3>
-  <p>Cold brew Breakfast Tea 4 hours. Muddle fresh peach. Serve over ice with a mint sprig.</p>
-  <h3>Bagan Latte</h3>
-  <p>Frothed milk poured over concentrated Royal Gold. A luxury alternative to espresso.</p>
+  <h3>Iced Peach Assam</h3><p>Cold brew Bagan Chai Assam Premium Leaf 4 hours. Muddle fresh peach. Serve over ice with a mint sprig.</p>
+  <h3>Bagan Latte</h3><p>Frothed milk poured over concentrated Assam CTC. A luxury alternative to espresso.</p>
+  <h3>Winter Kahwa Punch</h3><p>Warm Kashmiri Kahwa with a splash of apple juice, orange peel, and honey. Serve steaming.</p>
 </Page>;
 
-export const Gallery = () => <Page eyebrow="Gallery" title="Moments in Amber" image="https://images.unsplash.com/photo-1518881922778-bacb4debc3d7?auto=format&fit=crop&w=2000&q=80">
+export const Gallery = () => <Page eyebrow="Gallery" title="Moments in Amber">
   <div className="grid grid-cols-2 md:grid-cols-3 gap-3 not-prose">
-    {["1522747776116-64ee03be1dad", "1491497895121-1334fc14d8c9", "1518881922778-bacb4debc3d7", "1498604636225-6b87a314baa0", "1571934811356-5cc061b6821f", "1547825407-2d060104b7f8", "1627435601361-ec25f5b1d0e5", "1567922045116-2a00fae2ed03", "1541696432-82c6da8ce7bf"].map((id) => (
-      <div key={id} className="aspect-square rounded-xl overflow-hidden"><img src={`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=80`} alt="" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition duration-700" /></div>
+    {["1522747776116-64ee03be1dad", "1491497895121-1334fc14d8c9", "1518881922778-bacb4debc3d7", "1498604636225-6b87a314baa0", "1571934811356-5cc061b6821f", "1547825407-2d060104b7f8", "1627435601361-ec25f5b1d0e5", "1567922045116-2a00fae2ed03", "1587049016823-c90f1c3d0b0d"].map((id) => (
+      <div key={id} className="aspect-square rounded-xl overflow-hidden bg-beige"><img src={`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=80`} alt="" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition duration-700" /></div>
     ))}
   </div>
 </Page>;
@@ -92,9 +100,9 @@ export const Media = () => <Page eyebrow="Media" title="Press & Recognition">
 
 export const Contact = () => <Page eyebrow="We're here" title="Say Hello" subtitle="Questions, feedback, or a warm cup of chatter — we love hearing from you.">
   <div className="not-prose grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-    <div className="glass rounded-2xl p-6"><div className="text-xs text-[#D4AF37] uppercase tracking-widest mb-2">Call</div><div>+91 86877 70854</div></div>
-    <div className="glass rounded-2xl p-6"><div className="text-xs text-[#D4AF37] uppercase tracking-widest mb-2">Email</div><div>assambaganchai@gmail.com</div></div>
-    <div className="glass rounded-2xl p-6"><div className="text-xs text-[#D4AF37] uppercase tracking-widest mb-2">Address</div><div className="text-sm">0/06/11 Gaura Road, Civil Lines Market, Chakghat, Teonthar, Rewa, MP - 486226</div></div>
+    <div className="bg-beige/60 border border-line rounded-2xl p-6"><div className="text-xs text-[color:var(--gold)] uppercase tracking-widest mb-2">Call</div><div className="text-forest">+91 86877 70854</div></div>
+    <div className="bg-beige/60 border border-line rounded-2xl p-6"><div className="text-xs text-[color:var(--gold)] uppercase tracking-widest mb-2">Email</div><div className="text-forest">assambaganchai@gmail.com</div></div>
+    <div className="bg-beige/60 border border-line rounded-2xl p-6"><div className="text-xs text-[color:var(--gold)] uppercase tracking-widest mb-2">Address</div><div className="text-sm text-forest">0/06/11 Gaura Road, Civil Lines Market, Chakghat, Teonthar, Rewa, MP - 486226</div></div>
   </div>
   <div className="not-prose"><InquiryForm type="contact" title="Contact" subtitle="Drop us a note" /></div>
 </Page>;
@@ -119,24 +127,24 @@ export const Careers = () => <Page eyebrow="Team Bagan" title="Careers">
   <div className="not-prose"><InquiryForm type="career" title="Careers" subtitle="Join our team" cta="Apply" /></div>
 </Page>;
 
-export const GiftCollection = () => <Page eyebrow="Gifting" title="Gift Collection" image="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=2000&q=80" subtitle="Curated boxes and reserve blends that make every occasion feel considered.">
+export const GiftCollection = () => <Page eyebrow="Gifting" title="Gift Collection" subtitle="Curated boxes and reserve blends that make every occasion feel considered.">
   <p>Presented in handcrafted wooden boxes with your personal note, the Bagan gift collection is designed for weddings, festivals, corporate gestures and everyday luxury.</p>
-  <p><a href="/shop?category=Gift">Browse gift boxes →</a></p>
+  <p><a href="/shop">Browse our teas →</a></p>
 </Page>;
 
 export const SubscriptionPlans = () => <Page eyebrow="Subscription" title="Never run out of your ritual" subtitle="Set your rhythm — weekly, fortnightly, or monthly deliveries at member-only prices.">
   <div className="not-prose grid grid-cols-1 md:grid-cols-3 gap-4">
     {[
-      { name: "Ritualist", price: 899, freq: "Every 2 weeks", perks: ["10% off", "Free shipping", "Priority support"] },
-      { name: "Connoisseur", price: 1499, freq: "Monthly", perks: ["15% off", "Free shipping", "Free gifting samples"] },
-      { name: "Reserve", price: 2999, freq: "Monthly Curated", perks: ["20% off", "Reserve-only teas", "Concierge access"] },
+      { name: "Ritualist", price: 599, freq: "Every 2 weeks", perks: ["10% off", "Free shipping", "Priority support"] },
+      { name: "Connoisseur", price: 999, freq: "Monthly", perks: ["15% off", "Free shipping", "Free gifting samples"] },
+      { name: "Reserve", price: 1999, freq: "Monthly Curated", perks: ["20% off", "Reserve-only teas", "Concierge access"] },
     ].map((p) => (
-      <div key={p.name} className="glass rounded-3xl p-8 hover:border-[#D4AF37]/40 border border-white/10 transition">
-        <div className="text-xs uppercase tracking-widest text-[#D4AF37]">{p.freq}</div>
-        <h3 className="font-serif text-3xl mt-2">{p.name}</h3>
-        <div className="font-serif text-4xl mt-4">₹{p.price}<span className="text-sm text-white/50">/box</span></div>
-        <ul className="mt-6 space-y-2 text-sm text-white/75">{p.perks.map((k) => <li key={k}>· {k}</li>)}</ul>
-        <button className="mt-8 w-full bg-[#D4AF37] hover:bg-[#E5C158] text-black rounded-full py-3 font-medium">Coming soon</button>
+      <div key={p.name} className="bg-beige/60 rounded-3xl p-8 hover:border-[color:var(--gold)] border border-line transition">
+        <div className="text-xs uppercase tracking-widest text-[color:var(--gold)]">{p.freq}</div>
+        <h3 className="font-serif text-3xl mt-2 text-forest">{p.name}</h3>
+        <div className="font-serif text-4xl mt-4 text-forest">₹{p.price}<span className="text-sm text-[color:var(--muted)]">/box</span></div>
+        <ul className="mt-6 space-y-2 text-sm text-forest/75">{p.perks.map((k) => <li key={k}>· {k}</li>)}</ul>
+        <button className="mt-8 w-full bg-forest hover:bg-[color:var(--forest-2)] text-cream rounded-full py-3 font-medium">Coming soon</button>
       </div>
     ))}
   </div>
@@ -144,16 +152,18 @@ export const SubscriptionPlans = () => <Page eyebrow="Subscription" title="Never
 
 export const FAQ = () => <Page eyebrow="Support" title="Frequently Asked Questions">
   {[
+    ["Is Bagan Chai 100% natural?", "Yes — no additives, no artificial flavours, no fillers. Every pouch contains only real tea leaves and, where mentioned, real botanicals."],
     ["Where is Bagan Chai from?", "Our estates are located in Assam, India — the world's finest tea-growing region."],
     ["What is your FSSAI number?", "21426390001562."],
     ["How long does shipping take?", "Typically 3-6 business days across India. Metros are usually faster."],
     ["Do you offer Cash on Delivery?", "Yes, available across India for orders under ₹5000."],
     ["Can I return the tea?", "For hygiene reasons, unopened teas are returnable within 7 days. See our Refund Policy."],
     ["Do you ship internationally?", "Not yet — but we're working on it. Sign up to our newsletter to be first to know."],
+    ["How should I store the tea?", "In an airtight container, away from sunlight, moisture and strong odours. Always reseal the pouch."],
   ].map(([q, a]) => (
-    <details key={q} className="glass rounded-2xl p-5 my-3 group not-prose">
-      <summary className="cursor-pointer font-serif text-lg flex justify-between items-center">{q}<span className="text-[#D4AF37] group-open:rotate-45 transition">+</span></summary>
-      <p className="text-white/75 text-sm mt-3">{a}</p>
+    <details key={q} className="bg-beige/60 border border-line rounded-2xl p-5 my-3 group not-prose">
+      <summary className="cursor-pointer font-serif text-lg text-forest flex justify-between items-center">{q}<span className="text-[color:var(--gold)] group-open:rotate-45 transition">+</span></summary>
+      <p className="text-forest/70 text-sm mt-3">{a}</p>
     </details>
   ))}
 </Page>;
@@ -172,7 +182,7 @@ export const RefundPolicy = () => policy("Refund Policy", [
 ]);
 export const ShippingPolicy = () => policy("Shipping Policy", [
   "We ship pan-India via reputed courier partners. Metros in 3-5 days, other locations in 5-8 days.",
-  "Free shipping on orders above ₹999. Below that, a flat ₹79 shipping fee applies.",
+  "Free shipping on orders above ₹499. Below that, a flat ₹79 shipping fee applies.",
   "Tracking details are shared via SMS and email once dispatched.",
 ]);
 export const Terms = () => policy("Terms & Conditions", [

@@ -85,7 +85,7 @@ function App() {
                 <Route path="*" element={<div className="max-w-3xl mx-auto py-32 text-center"><h1 className="font-serif text-5xl">Page not found</h1><a href="/" className="text-[#D4AF37] gold-underline">Return home →</a></div>} />
               </Routes>
             </Layout>
-            <Toaster theme="dark" position="bottom-center" toastOptions={{ style: { background: "#0C2314", border: "1px solid rgba(212,175,55,0.3)", color: "#F9F8F6" } }} />
+            <Toaster theme="light" position="bottom-center" toastOptions={{ style: { background: "#1F3A2E", border: "1px solid rgba(201,162,76,0.4)", color: "#FBF7EE" } }} />
           </CartProvider>
         </AuthProvider>
       </BrowserRouter>
