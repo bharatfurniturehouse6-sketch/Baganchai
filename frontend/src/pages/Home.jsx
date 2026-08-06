@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Leaf, ShieldCheck, Truck, Award, Star, Sparkles, Instagram, Coffee, ChevronDown } from "lucide-react";
+import { ArrowRight, Leaf, ShieldCheck, Truck, Award, Star, Sparkles, Instagram, ChevronDown } from "lucide-react";
 import api from "../lib/api";
 import ProductCard from "../components/site/ProductCard";
 import Reveal from "../components/site/Reveal";
+import CinematicHero from "../components/site/CinematicHero";
 
 const HERO_MAIN = "https://customer-assets-wrfwihn1.emergentagent.net/job_bagan-chai-tea/artifacts/7nf7r6sj_IMG_5679.png";
-const HERO_BG = "https://images.unsplash.com/photo-1522747776116-64ee03be1dad?auto=format&fit=crop&w=2400&q=80";
 
 const CATS = [
   { label: "Assam CTC", slug: "Assam CTC Tea", img: "https://customer-assets-wrfwihn1.emergentagent.net/job_bagan-chai-tea/artifacts/qt7sk5y1_IMG_5678.png" },
@@ -46,55 +46,10 @@ export default function Home() {
 
   return (
     <div className="overflow-x-hidden">
-      {/* HERO */}
-      <section className="relative min-h-[92vh] flex items-center pt-6 pb-16" data-testid="hero">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-gradient-to-br from-[color:var(--beige)] via-cream to-[color:var(--beige)]" />
-          <div className="absolute right-0 top-0 w-1/2 h-full opacity-30 bg-cover bg-center hidden md:block" style={{ backgroundImage: `url(${HERO_BG})` }} />
-          <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--cream)] via-[color:var(--cream)]/70 to-transparent" />
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
-          <div className="lg:col-span-6">
-            <Reveal>
-              <div className="text-xs md:text-sm uppercase tracking-[0.35em] text-[color:var(--gold)] mb-6 flex items-center gap-3">
-                <span className="w-10 h-px bg-[color:var(--gold)]" /> Est. Bagan Ventures · Assam
-              </div>
-              <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.98] text-forest">
-                Pure Assam. <br /><em className="not-italic text-brown">Pure Taste.</em> <br />Pure Trust.
-              </h1>
-              <p className="mt-7 text-forest/75 text-lg max-w-lg leading-relaxed">Single-estate Assam CTC, hand-crafted masala blends and heirloom botanicals — sealed fresh from the garden.</p>
-              <div className="mt-9 flex flex-wrap gap-4">
-                <Link to="/shop" className="group inline-flex items-center gap-3 bg-forest hover:bg-[color:var(--forest-2)] text-cream rounded-full pl-7 pr-3 py-3.5 font-medium transition" data-testid="hero-shop-btn">
-                  Shop Now <span className="w-9 h-9 rounded-full bg-[color:var(--gold)] grid place-items-center group-hover:translate-x-1 transition"><ArrowRight className="w-4 h-4 text-forest" /></span>
-                </Link>
-                <Link to="/our-story" className="inline-flex items-center gap-2 border border-forest/25 hover:border-forest hover:bg-forest hover:text-cream rounded-full px-7 py-3 text-sm text-forest transition" data-testid="hero-story-btn">
-                  Explore Our Story
-                </Link>
-              </div>
-              <div className="mt-10 flex items-center gap-6 text-xs text-[color:var(--muted)]">
-                <div className="flex items-center gap-1"><Star className="w-3.5 h-3.5 fill-[color:var(--gold)] text-[color:var(--gold)]" /> <Star className="w-3.5 h-3.5 fill-[color:var(--gold)] text-[color:var(--gold)]" /> <Star className="w-3.5 h-3.5 fill-[color:var(--gold)] text-[color:var(--gold)]" /> <Star className="w-3.5 h-3.5 fill-[color:var(--gold)] text-[color:var(--gold)]" /> <Star className="w-3.5 h-3.5 fill-[color:var(--gold)] text-[color:var(--gold)]" /></div>
-                <span>Loved by 10,000+ tea drinkers</span>
-              </div>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-6 relative">
-            <Reveal delay={200}>
-              <div className="relative aspect-square max-w-[560px] mx-auto">
-                <div className="absolute inset-8 rounded-full bg-[color:var(--beige)] blur-2xl opacity-70" />
-                <img src={HERO_MAIN} alt="Bagan Chai Assam CTC lifestyle" className="relative w-full h-full object-cover rounded-3xl shadow-[0_30px_60px_-20px_rgba(31,58,46,0.35)]" />
-                <div className="absolute -bottom-6 -left-6 bg-cream border border-line rounded-2xl px-5 py-4 shadow-[0_10px_30px_-10px_rgba(31,58,46,0.2)] flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-forest grid place-items-center"><Coffee className="w-5 h-5 text-[color:var(--gold)]" /></div>
-                  <div><div className="text-xs uppercase tracking-widest text-[color:var(--muted)]">Signature</div><div className="font-serif text-lg text-forest">Assam CTC · 150g</div></div>
-                </div>
-                <div className="absolute -top-4 -right-4 bg-forest text-cream rounded-2xl px-5 py-3 shadow-[0_10px_30px_-10px_rgba(31,58,46,0.35)]">
-                  <div className="text-[10px] uppercase tracking-widest text-[color:var(--gold)]">Starting at</div>
-                  <div className="font-serif text-2xl">₹129</div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* CINEMATIC HERO */}
+      <div className="-mt-[104px] md:-mt-[112px]">
+        <CinematicHero />
+      </div>
 
       {/* MARQUEE */}
       <section className="bg-forest text-cream py-4 overflow-hidden border-y border-forest/40">
