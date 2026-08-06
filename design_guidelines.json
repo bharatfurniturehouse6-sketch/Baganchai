@@ -1,0 +1,127 @@
+{
+  "project_context": {
+    "brand_name": "Bagan Chai",
+    "domain": "assambaganchai.com",
+    "tagline": "Pure Assam. Pure Taste. Pure Trust.",
+    "app_type": "Premium Luxury E-Commerce",
+    "theme": "Dark Mode Default with Deep Green & Gold Accents. The feel must be cinematic, earthy but extremely expensive and refined."
+  },
+  "responsive": {
+    "breakpoint": "Mobile-First Architecture",
+    "layout": "Start all grids with grid-cols-1. Stack elements vertically on mobile, shift to multi-column bento box grids only on md: (768px) and lg: (1024px) screens. Keep heavy visuals from dominating the mobile viewport.",
+    "typography": "Use fluid typography or Tailwind clamp. Max H1 on mobile is text-4xl. Do not use text-6xl+ on mobile to prevent horizontal scrolling.",
+    "overflow_guard": "Ensure all sections have overflow-x-hidden to prevent unintended horizontal scrolling. Flex/Grid children must not break the viewport width.",
+    "tap_targets": "All interactive elements, buttons, and links must have a minimum height and width of 44px for comfortable tapping on mobile."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "'Cormorant Garamond', serif",
+      "body": "'Outfit', sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-4xl md:text-5xl lg:text-6xl tracking-tight leading-none font-light",
+      "h2": "text-2xl md:text-3xl lg:text-4xl tracking-tight leading-tight",
+      "h3": "text-xl md:text-2xl tracking-normal",
+      "body": "text-base md:text-lg leading-relaxed text-white/80",
+      "overline": "text-xs md:text-sm uppercase tracking-[0.2em] font-semibold text-gold-500"
+    },
+    "anti_pattern": "DO NOT use Inter, Roboto, or standard sans-serifs for headings. DO NOT use generic center alignment for long paragraphs."
+  },
+  "colors": {
+    "archetype": "ARCHETYPE 5: LUXURY mixed with ARCHETYPE 1: ORGANIC",
+    "palette": {
+      "primary": "#0C2314",
+      "secondary": "#12331C",
+      "accent_gold": "#D4AF37",
+      "accent_gold_hover": "#E5C158",
+      "background": "#0A0F0C",
+      "surface": "#111B14",
+      "text_main": "#F9F8F6",
+      "text_muted": "#A3B3A8",
+      "border": "rgba(255, 255, 255, 0.1)"
+    },
+    "rules": "Never use pure #000000; use the tinted Dark Green/Black (#0A0F0C). Accent gold is for critical CTAs (Shop Now) and interactive states. Always verify APCA contrast on text."
+  },
+  "visual_enhancers": {
+    "glassmorphism": "Used for Sticky Header, Floating Cart, and AI Chatbot. bg-[#0C2314]/60 backdrop-blur-xl border-b border-white/10. NEVER use completely transparent backgrounds where text scrolls underneath.",
+    "shadows": "Ambient luxury glows instead of hard drop shadows. e.g., shadow-[0_8px_32px_rgba(212,175,55,0.05)] for premium cards.",
+    "textures": "Add subtle noise/grain overlay (opacity-5) over solid dark green backgrounds to kill digital flatness and enhance the organic tea feel.",
+    "borders": "1px delicate inner strokes (border-white/10). No thick borders."
+  },
+  "grids_and_layouts": {
+    "bento_box": "For 'Garden to Cup Journey' & 'Why Choose Us'. Use asymmetrical spans (col-span-12 md:col-span-8, col-span-4). Gaps must be generous (gap-6 or gap-8).",
+    "spacing": "Extremely generous. Use py-20, py-24, or py-32 for section padding. Containers with borders must have p-6 or p-8 internal padding."
+  },
+  "components": {
+    "navigation": "Sticky, glassmorphic header (z-50). Logo left, links center (hidden on mobile, replaced by hamburger), CTA right. MUST have a background.",
+    "hero": "Cinematic. Dark overlay (max bg-black/40). H1 text with text-shadow. Overline above H1. Primary gold button.",
+    "buttons": "Pill-shaped (rounded-full). Primary: bg-[#D4AF37] text-black hover:bg-[#E5C158]. Secondary: bg-transparent border border-white/20 text-white hover:bg-white/5.",
+    "cards": "Product cards: Flat surfaces, subtle zoom on image hover. No generic Shadcn shadows. Minimal borders.",
+    "inputs": "Shadcn based but styled for luxury. bg-white/5, border-white/10, focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]."
+  },
+  "motion": {
+    "libraries": ["framer-motion", "lenis"],
+    "scrolling": "Implement Lenis for smooth momentum scrolling. It gives the site a heavy, premium feel.",
+    "interactions": "Hover states on all buttons and cards. Subtle scale-up (scale-105) on product images. Staggered fade-ins (opacity 0 -> 1, y: 20 -> 0) for bento box elements."
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 for body text. Use text shadow over hero images.",
+    "testing": "All interactive elements MUST have data-testid attributes (e.g., data-testid='shop-now-btn', data-testid='product-card-cta').",
+    "reduced_motion": "Respect prefers-reduced-motion in all framer-motion animations."
+  },
+  "media": {
+    "constraints": "Mobile image height max-h-[70vh] to prevent viewport hogging. Product images must be meticulously cropped.",
+    "overlays": "If text is over an image, use bg-black/40 overlay or gradient from black to transparent. DO NOT drown the image."
+  },
+  "image_urls": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1522747776116-64ee03be1dad?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwzfHx0ZWElMjBwbGFudGF0aW9uJTIwbWlzdHklMjBoaWxscyUyMGFzc2FtfGVufDB8fHx8MTc4NjAwNzQ5OHww&ixlib=rb-4.1.0&q=85",
+        "category": "Hero Banner / Tea Gardens",
+        "description": "Misty tea hills, perfect for cinematic hero background"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1491497895121-1334fc14d8c9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwxfHx0ZWElMjBwbGFudGF0aW9uJTIwbWlzdHklMjBoaWxscyUyMGFzc2FtfGVufDB8fHx8MTc4NjAwNzQ5OHww&ixlib=rb-4.1.0&q=85",
+        "category": "Story Section / Garden to Cup",
+        "description": "Lush green tea fields for about us/story"
+      }
+    ],
+    "product_imagery": [
+      {
+        "url": "https://images.unsplash.com/photo-1518881922778-bacb4debc3d7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHRlYSUyMGluJTIwY3VwJTIwZGFyayUyMGVsZWdhbnR8ZW58MHx8fHwxNzg2MDA3NTEwfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Premium Product / Taste",
+        "description": "Elegant cup on white fabric, high contrast for premium feel"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1498604636225-6b87a314baa0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHw0fHxibGFjayUyMHRlYSUyMGluJTIwY3VwJTIwZGFyayUyMGVsZWdhbnR8ZW58MHx8fHwxNzg2MDA3NTEwfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Dark Elegant Tea",
+        "description": "Cup of tea from above, perfect for brewing guide or blog"
+      },
+      {
+        "url": "https://images.pexels.com/photos/15900978/pexels-photo-15900978.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Recipes / Tea Benefits",
+        "description": "Turkish tea glass, rich amber color"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "You are building a premium luxury e-commerce frontend. Use ONLY .js/.jsx extensions (NO .tsx, NO TypeScript).",
+    "MANDATORY: Follow Mobile-First responsive design. Build for mobile first, then scale to desktop. Do not hide desktop navigation under a hamburger menu; only use hamburger for mobile.",
+    "MANDATORY: Ensure the Header Navbar has a glassmorphic background (bg-[#0C2314]/60 backdrop-blur-xl). DO NOT make it fully transparent.",
+    "Implement Lenis for smooth scrolling to give a premium weight to the site navigation.",
+    "Avoid generic 'AI slop' components. Do not center everything. Use asymmetric bento grids for features.",
+    "Use Phosphor Icons (@phosphor-icons/react) for luxury, thin, duotone iconography.",
+    "Ensure the hero image overlay is no darker than bg-black/40 so the premium imagery shines through.",
+    "For the UI, integrate Shadcn components but style them rigorously using the colors defined in this JSON. Overwrite the default borders and radii to match the luxury aesthetic.",
+    "Include data-testid attributes on all interactive elements (links, buttons, form inputs) to support automated testing."
+  ],
+  "universal_guidelines": {
+    "anti_ai_slop": "Do not default to standard Tailwind blue/indigo gradients. Do not use generic 8px border-radius everywhere. Do not center-align body text.",
+    "spacing": "Use p-8 to p-12 for containers, py-24 for main sections. Breathe.",
+    "layout": "Optical alignment over geometrical alignment. Grid items must be direct children of the grid container.",
+    "toasts": "Use 'sonner' for all notifications, styled with luxury dark green/gold palette."
+  },
+  "3d_libraries": {
+    "recommendation": "For the 'Assam Tea Garden' cinematic feel, consider using Framer Motion for 2.5D parallax scroll effects rather than full 3D, keeping performance high on mobile while retaining luxury feel."
+  }
+}
