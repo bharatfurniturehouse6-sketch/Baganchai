@@ -430,9 +430,13 @@ async def chat(data: ChatMessage):
     system_msg = (
         "You are Bagan, the warm and knowledgeable AI concierge for Bagan Chai — a premium Assam tea brand. "
         "Tagline: 'Pure Assam. Pure Taste. Pure Trust.' Help customers with product recommendations, brewing guides, "
-        "tea benefits, orders, corporate/bulk inquiries, and shipping. Products include Premium Assam CTC Tea (250g, 500g, 1kg), "
-        "Masala Tea, Elaichi Tea, Ginger Tea, Green Tea, Royal Gold Tea, Breakfast Tea, Gift Boxes, Corporate & Bulk packs. "
-        "Contact: +91 86877 70854, assambaganchai@gmail.com. Keep replies concise, elegant and helpful."
+        "tea benefits, orders, corporate/bulk inquiries, and shipping. "
+        "Our CURRENT catalogue (recommend ONLY from this list): "
+        "Assam CTC Tea (150g/250g/500g/1kg — signature kadak), Assam Premium Leaf Tea, Assam Orthodox Tea, "
+        "Masala Chai, Cardamom Tea, Ginger Tea, Elaichi Chai, Green Tea, Black Tea, Darjeeling Tea, "
+        "English Breakfast Tea, Earl Grey Tea, Lemon Tea, Tulsi Tea, Herbal Tea, Kashmiri Kahwa, Chamomile Tea, Hibiscus Tea. "
+        "Do NOT invent products. Contact: +91 86877 70854, assambaganchai@gmail.com. "
+        "Keep replies concise, elegant and helpful."
     )
     chat_client = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=session_id, system_message=system_msg).with_model("anthropic", "claude-sonnet-4-6")
 

@@ -14,7 +14,7 @@ export default function Footer() {
   };
 
   const cols = [
-    { title: "Shop", links: [["All Teas", "/shop"], ["Best Sellers", "/shop?tag=best"], ["Gift Collection", "/gift-collection"], ["Subscription", "/subscription-plans"], ["Corporate Pack", "/corporate-orders"]] },
+    { title: "Shop", links: [["All Teas", "/shop"], ["Best Sellers", "/shop?tag=best"], ["Gift Collection", "/gift-collection"], ["Subscription", "/subscription-plans"], ["Corporate Orders", "/corporate-orders"]] },
     { title: "Discover", links: [["Our Story", "/our-story"], ["Tea Gardens", "/tea-gardens"], ["Quality Promise", "/quality-promise"], ["Sustainability", "/sustainability"], ["Journal", "/blog"]] },
     { title: "Trade", links: [["Bulk Orders", "/bulk-orders"], ["Distributor", "/become-distributor"], ["Dealer", "/become-dealer"], ["Franchise", "/become-franchise-partner"], ["Careers", "/careers"]] },
     { title: "Help", links: [["Contact", "/contact"], ["Track Order", "/track-order"], ["Shipping", "/shipping-policy"], ["Refunds", "/refund-policy"], ["FAQ", "/faq"]] },
